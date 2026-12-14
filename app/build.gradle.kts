@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -22,13 +24,13 @@ android {
     // Assinatura: crie keystore.properties na raiz (veja README). Nunca versione esse arquivo.
     val ksFile = rootProject.file("keystore.properties")
     if (ksFile.exists()) {
-        val p = java.util.Properties().apply { load(ksFile.inputStream()) }
+        val p = Properties().apply { load(ksFile.inputStream()) }
         signingConfigs {
             create("release") {
-                storeFile = file(p["storeFile"] as String)
-                storePassword = p["storePassword"] as String
-                keyAlias = p["keyAlias"] as String
-                keyPassword = p["keyPassword"] as String
+                storeFile = file(p.getProperty("storeFile"))
+                storePassword = p.getProperty("storePassword")
+                keyAlias = p.getProperty("keyAlias")
+                keyPassword = p.getProperty("keyPassword")
             }
         }
     }
