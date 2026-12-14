@@ -52,7 +52,10 @@ class OfflineCompiler(private val ctx: Context) {
 
             val local = clips.mapIndexed { i, d ->                    // copia p/ cache: FFmpeg não lê content:// de forma confiável
                 File(work, "c%04d.%s".format(i, d.name!!.substringAfterLast('.'))).also { f ->
-                    ctx.contentResolver.openInputStream(d.uri)!!.use { it.copyTo(f.outputStream()) }
+                    // Antes: f.outputStream() nunca era fechado → clipe copiado pela metade/corrompido.
+                    ctx.contentResolver.openInputStream(d.uri)!!.use { input ->
+                        f.outputStream().use { output -> input.copyTo(output) }
+                    }
                 }
             }
             val list = File(work, "list.txt").apply {

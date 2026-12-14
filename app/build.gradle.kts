@@ -19,6 +19,9 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
+        // Exigido pelo AppAuth (net.openid:appauth) no AndroidManifest mesclado.
+        // Esquema do redirect OAuth: br.roadlive:/oauth2redirect
+        manifestPlaceholders["appAuthRedirectScheme"] = "br.roadlive"
     }
 
     // Assinatura: crie keystore.properties na raiz (veja README). Nunca versione esse arquivo.
