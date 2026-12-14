@@ -1,0 +1,42 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual RoadLive</title>
+<style>
+body{font-family:sans-serif;background:#101114;color:#e8e8e8;margin:0;padding:16px;line-height:1.5}
+h1,h2{color:#6fe3ff}code{background:#222;padding:2px 6px;border-radius:4px}
+.box{background:#1b1d22;border-radius:10px;padding:12px;margin:12px 0}
+.flow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.flow span{background:#16313a;border:1px solid #6fe3ff;border-radius:8px;padding:6px 10px}
+.flow i{color:#6fe3ff;font-style:normal}
+</style></head><body>
+<h1>Manual RoadLive</h1>
+
+<h2>1. Conectar o Wi-Fi da dashcam mantendo o 4G</h2>
+<div class="flow"><span>Ligar dashcam</span><i>→</i><span>Wi-Fi do celular → rede da câmera</span><i>→</i><span>Aceitar "manter conexão" (sem internet)</span><i>→</i><span>Dados móveis ligados</span></div>
+<div class="box">O Android avisa que a rede não tem internet. Toque em <b>Manter conexão</b>. O app usa o Wi-Fi só para o vídeo da câmera e o 4G/5G para transmitir, mapa e Pix.</div>
+
+<h2>2. Configurar a URL RTSP</h2>
+<div class="box">
+Formato: <code>rtsp://IP:porta/caminho</code><br>
+DDPAI (ponto de partida, <b>confirme no manual da sua câmera</b>): <code>rtsp://193.168.0.1/live</code> ou <code>rtsp://192.168.0.1/live</code><br>
+Outras câmeras: <code>rtsp://usuario:senha@192.168.1.10:554/stream1</code><br>
+Salve como perfil para trocar rápido. Se não abrir, teste a URL no VLC em outro aparelho.
+</div>
+
+<h2>3. Editar tamanho e posição dos widgets</h2>
+<div class="flow"><span>Aba Editor HUD</span><i>→</i><span>Arraste o widget</span><i>→</i><span>Alça azul = tamanho</span><i>→</i><span>Pinça = escala</span><i>→</i><span>Olho = ligar/desligar</span></div>
+<div class="box">Linhas ciano são guias magnéticas (bordas, centro e outros widgets). Opacidade e formato ficam no painel inferior.</div>
+
+<h2>4. Pix e filtro de áudio</h2>
+<div class="box">
+<b>Pix:</b> cole o "Pix Copia e Cola" do seu banco; o app gera o QR. Para alertas, conceda <i>Acesso a notificações</i> ao RoadLive e escolha os apps permitidos.<br><br>
+<b>Áudio:</b> Original, Mudo ou Som da Estrada. O modo Som da Estrada atenua voz e música, mas não separa fontes perfeitamente; câmeras com áudio mono têm resultado mais limitado.
+</div>
+
+<h2>5. Juntar vídeos no modo Offline</h2>
+<div class="flow"><span>Iniciar viagem no app</span><i>→</i><span>Dirigir</span><i>→</i><span>Encerrar viagem</span><i>→</i><span>Escolher pasta dos clipes</span><i>→</i><span>Compilar</span><i>→</i><span>MP4 na galeria</span></div>
+<div class="box">Os clipes devem ser da mesma câmera/resolução. O relógio da câmera deve estar certo; senão informe o deslocamento de horário.</div>
+
+<h2>Problemas?</h2>
+<div class="box">Aba <b>Diagnóstico</b> → Exportar .zip e envie o arquivo.</div>
+</body></html>

@@ -1,0 +1,4 @@
+-keep class com.arthenica.** { *; }
+-keep class com.pedro.** { *; }
+-keep class org.maplibre.** { *; }
+-keepattributes *Annotation*, Signature
